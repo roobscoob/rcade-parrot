@@ -3,7 +3,14 @@
   "display_name": "Parrot",
   "description": "Try to parrot the other player's inputs!",
   "visibility": "public",
-  "authors": {
-    "display_name": "Temp"
-  }
+  "authors": [
+    {
+      "recurse_id": 1374,
+      "display_name": "Anjana Vakil"
+    },
+    {
+      "recurse_id": 6991,
+      "display_name": "Iris E Fernandez Valdes"
+    }
+  ]
 }
