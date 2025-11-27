@@ -1,0 +1,13 @@
+{
+    "name": "parrot",
+    "private": false,
+    "version": "1.0.0",
+    "description": "Try to parrot the other player&#39;s inputs!",
+    "type": "module",
+    "scripts": {
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "vite": "^7.2.4"
+    }
+}

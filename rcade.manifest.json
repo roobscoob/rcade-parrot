@@ -1,0 +1,9 @@
+{
+  "name": "parrot",
+  "display_name": "Parrot",
+  "description": "Try to parrot the other player's inputs!",
+  "visibility": "public",
+  "authors": {
+    "display_name": "Temp"
+  }
+}

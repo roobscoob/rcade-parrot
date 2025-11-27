@@ -1,0 +1,193 @@
+<html>
+
+<head>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Doto", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 25px;
+    }
+
+    header,
+    main,
+    footer {
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    main {
+      flex-grow: 1;
+      flex-direction: column;
+      font-weight: bold;
+    }
+
+    .actionBox {
+      font-size: xx-large;
+    }
+
+    .moveBox {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <script>
+    const RCadeBindings = {
+      "ArrowUp": "P1Up",
+      "ArrowDown": "P1Down",
+      "ArrowLeft": "P1Left",
+      "ArrowRight": "P1Right",
+      "ControlLeft": "P1Button1",
+      "AltLeft": "P1Button2",
+      "KeyR": "P2Up",
+      "KeyF": "P2Down",
+      "KeyD": "P2Left",
+      "KeyG": "P2Right",
+      "KeyA": "P2Button1",
+      "KeyS": "P2Button2"
+    };
+    const KeyboardBindings = {
+      "ArrowUp": "P2Up",
+      "ArrowDown": "P2Down",
+      "ArrowLeft": "P2Left",
+      "ArrowRight": "P2Right",
+      "ControlLeft": "P1Button1",
+      "AltLeft": "P1Button2",
+      "KeyW": "P1Up",
+      "KeyS": "P1Down",
+      "KeyA": "P1Left",
+      "KeyD": "P1Right",
+      "KeyT": "P2Button1",
+      "KeyY": "P2Button2"
+    };
+    const ActionToDisplay = {
+      "Up": "&#8593;",
+      "Down": "&#8595;",
+      "Left": "&#8592;",
+      "Right": "&#8594;"
+    }
+
+    const BINDINGS = RCadeBindings;
+
+    let memory = [];
+    let curr_player = "1";
+    let curr_index = 0;
+
+    const colors = {
+      "1": "red",
+      "2": "blue"
+    }
+    const header = document.createElement('header');
+    document.body.appendChild(header);
+
+    const main = document.createElement('main');
+    document.body.appendChild(main);
+
+    const footer = document.createElement('footer');
+    document.body.appendChild(footer);
+
+    document.addEventListener("keydown", (event) => {
+      const key = event.code;
+      const binding = BINDINGS[key];
+      if (!binding) return;
+
+      const player = binding.slice(1, 2);
+      const action = binding.slice(2);
+
+      gameAction(player, action);
+    });
+
+    function renderHeader() {
+      header.innerHTML = `Player ${curr_player} You're Up!`;
+      header.style.color = colors[curr_player];
+    }
+
+    function renderMain() {
+    }
+
+    function renderFooter() {
+      footer.innerHTML = JSON.stringify(memory);
+
+      let boxes = [];
+      let i = 0;
+      for (const move of memory) {
+        const moveBox = document.createElement("div");
+        moveBox.classList.add("moveBox");
+
+        const passed = i < curr_index;
+        moveBox.style.backgroundColor = passed ? "green" : "purple";
+        moveBox.innerHTML = passed ? ActionToDisplay[move] : '';
+        boxes.push(moveBox);
+
+        i++;
+      }
+
+      footer.replaceChildren(...boxes);
+    }
+
+    function gameAction(player, action) {
+      const is_curr_player = player === curr_player;
+
+      main.style.backgroundColor = is_curr_player ? "green" : "red";
+
+      const actionLabel = document.createElement("p");
+      actionLabel.classList.add("actionLabel");
+      actionLabel.innerHTML = `Player ${player} pressed:`;
+
+      const actionBox = document.createElement("div");
+      actionBox.classList.add("actionBox");
+      actionBox.innerHTML = ActionToDisplay[action];
+
+      main.replaceChildren(actionLabel, actionBox);
+
+
+      //TODO: Abstract into togglePlayer()
+      if (is_curr_player) {
+        //Check if Correct Move
+        if (curr_index < memory.length) {
+          const is_correct_move = action === memory[curr_index];
+          if (is_correct_move) {
+            curr_index++;
+          } else {
+            memory = [];
+            curr_index = 0;
+
+            main.style.backgroundColor = "red";
+            main.innerHTML = `Player ${player} lost!`;
+          }
+        } else {
+          //Save Correct Move to Memory
+          memory.push(action);
+
+          curr_player = curr_player === "1" ? "2" : "1";
+          curr_index = 0;
+        }
+      }
+
+      renderHeader();
+      renderFooter();
+    }
+
+    renderHeader();
+
+  </script>
+
+</body>
+
+</html>
